@@ -1,0 +1,51 @@
+import Foundation
+
+/// Plain-text summary for sharing with family through Messages, KakaoTalk, etc.
+enum FamilyReport {
+    struct Entry {
+        var date: Date
+        var count: Int
+    }
+
+    static func text(for entries: [Entry], now: Date = .now) -> String {
+        let sorted = entries.sorted { $0.date < $1.date }
+        guard let latest = sorted.last else {
+            return "[다리힘] 아직 측정 기록이 없어요."
+        }
+
+        let full = Date.FormatStyle(date: .long, time: .omitted).locale(Locale(identifier: "ko_KR"))
+        let short = Date.FormatStyle().month(.defaultDigits).day().locale(Locale(identifier: "ko_KR"))
+
+        var lines = ["[다리힘] 30초 의자 일어서기 기록"]
+        lines.append("최근 측정: \(latest.date.formatted(full)) · \(latest.count)회")
+
+        if sorted.count >= 2 {
+            let previous = sorted[sorted.count - 2]
+            lines.append(changeDescription(from: previous.count, to: latest.count))
+        }
+
+        let recent = sorted.suffix(6).reversed()
+        if recent.count > 1 {
+            lines.append("")
+            lines.append("최근 기록")
+            for entry in recent {
+                lines.append("· \(entry.date.formatted(short)) \(entry.count)회")
+            }
+        }
+
+        lines.append("")
+        lines.append("※ 의료적 진단이 아닌 생활 기록입니다.")
+        return lines.joined(separator: "\n")
+    }
+
+    static func changeDescription(from previous: Int, to current: Int) -> String {
+        let diff = current - previous
+        if diff > 0 { return "지난번보다 \(diff)회 늘었어요 👍" }
+        if diff < 0 { return "지난번보다 \(-diff)회 줄었어요" }
+        return "지난번과 같아요"
+    }
+}
+
+extension StandTestRecord {
+    var reportEntry: FamilyReport.Entry { .init(date: date, count: count) }
+}
