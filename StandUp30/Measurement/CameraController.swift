@@ -2,16 +2,39 @@ import AVFoundation
 import Vision
 
 /// Owns the capture session and runs body pose detection on every frame, fully on device.
-final class CameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+///
+/// `@unchecked Sendable`: configuration state is only touched on `sessionQueue`,
+/// and the pose request only on `videoQueue`.
+final class CameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
     let session = AVCaptureSession()
 
-    /// Called on a background queue with each processed frame (nil when no person is found).
-    var onPose: ((PoseFrame?) -> Void)?
+    /// Every processed frame in capture order, including frames where no person was found.
+    /// Single consumer. If the consumer stalls, the oldest frames are dropped.
+    let poses: AsyncStream<PoseFrame>
 
+    private let continuation: AsyncStream<PoseFrame>.Continuation
     private let sessionQueue = DispatchQueue(label: "standup30.camera.session")
     private let videoQueue = DispatchQueue(label: "standup30.camera.video", qos: .userInteractive)
     private let poseRequest = VNDetectHumanBodyPoseRequest()
     private var isConfigured = false
+
+    private static let visionNames: [BodyJoint: VNHumanBodyPoseObservation.JointName] = [
+        .nose: .nose,
+        .neck: .neck,
+        .leftShoulder: .leftShoulder,
+        .rightShoulder: .rightShoulder,
+        .leftHip: .leftHip,
+        .rightHip: .rightHip,
+        .leftKnee: .leftKnee,
+        .rightKnee: .rightKnee,
+        .leftAnkle: .leftAnkle,
+        .rightAnkle: .rightAnkle,
+    ]
+
+    override init() {
+        (poses, continuation) = AsyncStream.makeStream(of: PoseFrame.self, bufferingPolicy: .bufferingNewest(30))
+        super.init()
+    }
 
     static func requestAccess() async -> Bool {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -82,21 +105,26 @@ final class CameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDele
                        didOutput sampleBuffer: CMSampleBuffer,
                        from connection: AVCaptureConnection) {
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        let timestamp = CMSampleBufferGetPresentationTimeStamp(sampleBuffer).seconds
         let size = CGSize(width: CVPixelBufferGetWidth(pixelBuffer),
                           height: CVPixelBufferGetHeight(pixelBuffer))
 
         let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up)
-        do {
-            try handler.perform([poseRequest])
-        } catch {
-            onPose?(nil)
-            return
-        }
+        try? handler.perform([poseRequest])
 
-        // When several people are in frame, track the largest (closest) one.
-        let observations = poseRequest.results ?? []
-        let frames = observations.compactMap { PoseFrame(observation: $0, imageSize: size) }
-        let main = frames.max { $0.normalizedPoints.count < $1.normalizedPoints.count }
-        onPose?(main)
+        // When several people are in frame, track the one with the most visible joints.
+        let candidates = (poseRequest.results ?? []).map(Self.joints(of:))
+        let main = candidates.max { $0.count < $1.count } ?? [:]
+        continuation.yield(PoseFrame(timestamp: timestamp, imageSize: size, joints: main))
+    }
+
+    private static func joints(of observation: VNHumanBodyPoseObservation) -> [BodyJoint: JointSample] {
+        guard let recognized = try? observation.recognizedPoints(.all) else { return [:] }
+        var joints: [BodyJoint: JointSample] = [:]
+        for (joint, name) in visionNames {
+            guard let point = recognized[name], point.confidence > 0.1 else { continue }
+            joints[joint] = JointSample(point: point.location, confidence: point.confidence)
+        }
+        return joints
     }
 }

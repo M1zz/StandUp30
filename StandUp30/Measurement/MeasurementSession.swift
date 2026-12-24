@@ -25,10 +25,17 @@ final class MeasurementSession {
     private(set) var statusText = ""
     private(set) var latestPose: PoseFrame?
     private(set) var legsVisible = false
+    /// Pose frames handled per second. The target is 20 or more.
+    private(set) var fps: Double = 0
+    private(set) var counter = ChairStandCounter()
 
     @ObservationIgnored let camera = CameraController()
     @ObservationIgnored private let speech = SpeechCoach()
-    @ObservationIgnored private var counter = ChairStandCounter()
+    @ObservationIgnored private var frameRate = FrameRateMeter()
+    @ObservationIgnored private var poseTask: Task<Void, Never>?
+    #if DEBUG
+    @ObservationIgnored let recorder = TraceRecorder()
+    #endif
     @ObservationIgnored private var seatedSince: Date?
     @ObservationIgnored private var legsLostSince: Date?
     @ObservationIgnored private var lastGuidanceAt: Date = .distantPast
@@ -39,8 +46,13 @@ final class MeasurementSession {
             phase = .permissionDenied
             return
         }
-        camera.onPose = { [weak self] frame in
-            Task { @MainActor in self?.handle(frame) }
+        if poseTask == nil {
+            let poses = camera.poses
+            poseTask = Task { [weak self] in
+                for await frame in poses {
+                    self?.handle(frame)
+                }
+            }
         }
         camera.start()
         waitForSeated(announce: true)
@@ -61,6 +73,8 @@ final class MeasurementSession {
     func stop() {
         runTask?.cancel()
         runTask = nil
+        poseTask?.cancel()
+        poseTask = nil
         camera.stop()
         speech.stop()
         phase = .idle
@@ -70,6 +84,9 @@ final class MeasurementSession {
 
     private func waitForSeated(announce: Bool) {
         counter.reset()
+        #if DEBUG
+        recorder.begin(counter: counter)
+        #endif
         count = 0
         remaining = Self.testDuration
         seatedSince = nil
@@ -99,6 +116,9 @@ final class MeasurementSession {
 
     private func runMeasurement() async {
         counter.resetCount()
+        #if DEBUG
+        recorder.markMeasureStart()
+        #endif
         count = 0
         phase = .measuring
         statusText = "일어섰다 앉기를 반복하세요"
@@ -124,6 +144,11 @@ final class MeasurementSession {
     }
 
     private func finish() {
+        counter.applyEndOfTestRule()
+        count = counter.count
+        #if DEBUG
+        recorder.finish(appCount: count)
+        #endif
         phase = .finished
         statusText = ""
         camera.stop()
@@ -132,17 +157,21 @@ final class MeasurementSession {
 
     // MARK: - Pose handling
 
-    private func handle(_ frame: PoseFrame?) {
+    private func handle(_ frame: PoseFrame) {
         guard phase != .idle, phase != .finished, phase != .permissionDenied else { return }
         latestPose = frame
+        fps = frameRate.add(frame.timestamp)
+        #if DEBUG
+        recorder.append(frame)
+        #endif
         let now = Date()
 
-        guard let angle = frame?.legAngle else {
+        guard let angle = frame.legAngle?.degrees else {
             legsVisible = false
             if legsLostSince == nil { legsLostSince = now }
             if phase == .waitingForSeated, let since = legsLostSince, now.timeIntervalSince(since) > 2 {
                 seatedSince = nil
-                let message = frame == nil
+                let message = !frame.hasPerson
                     ? "옆모습이 화면에 보이도록 앉아 주세요"
                     : "다리까지 보이도록 휴대폰을 조금 더 멀리 두세요"
                 statusText = message

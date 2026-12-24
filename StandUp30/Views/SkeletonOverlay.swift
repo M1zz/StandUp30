@@ -18,7 +18,7 @@ struct SkeletonOverlay: View {
     var body: some View {
         Canvas { context, size in
             let color: Color = highlight ? .green : .yellow
-            let points = pose.normalizedPoints.mapValues { map($0, into: size) }
+            let points = pose.joints.mapValues { map($0.point, into: size) }
 
             var path = Path()
             for (a, b) in Self.bones {

@@ -5,8 +5,8 @@ import Foundation
 /// A rep is counted only on a seated -> standing transition, and the two
 /// thresholds form a hysteresis band so a partial rise or jitter around a
 /// single threshold never double counts.
-struct ChairStandCounter {
-    enum Posture: Equatable {
+struct ChairStandCounter: Sendable, Equatable {
+    enum Posture: String, Sendable, Equatable {
         case unknown
         case seated
         case standing
@@ -22,6 +22,9 @@ struct ChairStandCounter {
     private(set) var posture: Posture = .unknown
     private(set) var count = 0
     private(set) var smoothedAngle: Double?
+
+    /// Angle above which a rise counts as "more than halfway up".
+    var halfwayAngle: Double { (standThreshold + sitThreshold) / 2 }
 
     /// Feeds one angle sample. Returns `true` when this sample completed a new rep.
     @discardableResult
@@ -53,6 +56,20 @@ struct ChairStandCounter {
             }
         }
         return false
+    }
+
+    /// Standard end-of-test rule for the 30-second chair stand: a person who is
+    /// more than halfway up when time runs out gets that stand counted.
+    ///
+    /// `posture == .seated` means the last full sit has not been followed by a
+    /// counted stand yet, so this can never double count a finished rep.
+    /// Returns `true` when a rep was added.
+    @discardableResult
+    mutating func applyEndOfTestRule() -> Bool {
+        guard posture == .seated, let angle = smoothedAngle, angle > halfwayAngle else { return false }
+        posture = .standing
+        count += 1
+        return true
     }
 
     /// Resets the rep count but keeps the current posture,

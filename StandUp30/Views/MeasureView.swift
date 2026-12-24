@@ -7,6 +7,9 @@ struct MeasureView: View {
     @Environment(\.openURL) private var openURL
     @State private var session = MeasurementSession()
     @AppStorage("showSkeleton") private var showSkeleton = true
+    #if DEBUG
+    @AppStorage("showDebugHUD") private var showDebugHUD = true
+    #endif
 
     var body: some View {
         ZStack {
@@ -16,7 +19,7 @@ struct MeasureView: View {
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
 
-            if showSkeleton, let pose = session.latestPose, session.phase != .finished {
+            if showSkeleton, let pose = session.latestPose, pose.hasPerson, session.phase != .finished {
                 SkeletonOverlay(pose: pose, highlight: session.legsVisible)
                     .ignoresSafeArea()
                     .accessibilityHidden(true)
@@ -53,7 +56,12 @@ struct MeasureView: View {
                 close: { dismiss() }
             )
         case .finished:
-            ResultView(count: session.count, retry: { session.restart() }, done: { dismiss() })
+            VStack(spacing: 0) {
+                ResultView(count: session.count, retry: { session.restart() }, done: { dismiss() })
+                #if DEBUG
+                TraceReviewBar(recorder: session.recorder, appCount: session.count)
+                #endif
+            }
         default:
             liveView
         }
@@ -75,6 +83,15 @@ struct MeasureView: View {
 
                 Spacer()
 
+                #if DEBUG
+                Toggle(isOn: $showDebugHUD) {
+                    Image(systemName: "ladybug")
+                        .accessibilityLabel("측정 값 표시")
+                }
+                .toggleStyle(.button)
+                .tint(.white.opacity(0.25))
+                #endif
+
                 Toggle(isOn: $showSkeleton) {
                     Image(systemName: "figure.walk")
                         .accessibilityLabel("인식된 자세 표시")
@@ -83,6 +100,13 @@ struct MeasureView: View {
                 .tint(.white.opacity(0.25))
             }
             .padding(.horizontal)
+
+            #if DEBUG
+            if showDebugHUD {
+                DebugHUD(pose: session.latestPose, counter: session.counter, fps: session.fps)
+                    .padding(.horizontal)
+            }
+            #endif
 
             Spacer()
 

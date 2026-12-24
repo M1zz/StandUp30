@@ -3,7 +3,7 @@ import Foundation
 
 /// Body joints this app cares about. Kept independent of Vision so the
 /// geometry can be reasoned about (and tested) without a camera.
-enum BodyJoint: CaseIterable, Hashable {
+enum BodyJoint: String, CaseIterable, Hashable, Sendable {
     case nose
     case neck
     case leftShoulder, rightShoulder
@@ -12,10 +12,23 @@ enum BodyJoint: CaseIterable, Hashable {
     case leftAnkle, rightAnkle
 }
 
-/// A detected joint in pixel space plus its confidence.
-struct JointSample {
+/// A detected joint position plus its confidence.
+struct JointSample: Sendable, Equatable {
     var point: CGPoint
     var confidence: Float
+}
+
+/// A leg angle and which joints it was measured from.
+struct LegAngle: Sendable, Equatable {
+    enum Source: String, Sendable, Codable {
+        /// hip-knee-ankle
+        case knee
+        /// shoulder-hip-knee, used when the ankles are hidden
+        case hip
+    }
+
+    var degrees: Double
+    var source: Source
 }
 
 enum LegAngleEstimator {
@@ -40,7 +53,7 @@ enum LegAngleEstimator {
     /// seated and 160-180 degrees when standing, so one threshold pair fits both.
     ///
     /// - Parameter joints: joints in **pixel** coordinates (aspect ratio matters for angles).
-    static func estimate(from joints: [BodyJoint: JointSample]) -> Double? {
+    static func estimate(from joints: [BodyJoint: JointSample]) -> LegAngle? {
         let sides: [(shoulder: BodyJoint, hip: BodyJoint, knee: BodyJoint, ankle: BodyJoint)] = [
             (.leftShoulder, .leftHip, .leftKnee, .leftAnkle),
             (.rightShoulder, .rightHip, .rightKnee, .rightAnkle),
@@ -67,6 +80,8 @@ enum LegAngleEstimator {
             }
         }
 
-        return bestKnee?.angle ?? bestHip?.angle
+        if let bestKnee { return LegAngle(degrees: bestKnee.angle, source: .knee) }
+        if let bestHip { return LegAngle(degrees: bestHip.angle, source: .hip) }
+        return nil
     }
 }

@@ -14,7 +14,7 @@ enum FamilyReport {
         }
 
         let full = Date.FormatStyle(date: .long, time: .omitted).locale(Locale(identifier: "ko_KR"))
-        let short = Date.FormatStyle().month(.defaultDigits).day().locale(Locale(identifier: "ko_KR"))
+        let short = Date.FormatStyle().month(.wide).day().locale(Locale(identifier: "ko_KR"))
 
         var lines = ["[다리힘] 30초 의자 일어서기 기록"]
         lines.append("최근 측정: \(latest.date.formatted(full)) · \(latest.count)회")
