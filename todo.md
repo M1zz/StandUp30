@@ -2,7 +2,6 @@
 
 ## 첫 배포 (검증 전 제출은 DECISIONS.md)
 
-- [ ] 사람: App Store Connect 에 com.leeo.StandUp30 로 앱 만들기
 - [ ] 사람: 연령 등급 · 콘텐츠 권한 · 가격 · 판매 지역 · 개인정보 라벨
 - [ ] DeployBar 로 배포 · 심사 제출
 
