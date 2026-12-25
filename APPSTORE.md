@@ -57,16 +57,16 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 ### 지원 URL
 
-https://m1zz.github.io/standup30-site/support.html
+https://m1zz.github.io/StandUp30/support.html
 
 
 ### 마케팅 URL
 
-https://m1zz.github.io/standup30-site/
+https://m1zz.github.io/StandUp30/
 
 ### 개인정보처리방침 URL
 
-https://m1zz.github.io/standup30-site/privacy.html
+https://m1zz.github.io/StandUp30/privacy.html
 
 
 ## 심사 메모

@@ -71,8 +71,8 @@ struct GuideView: View {
 }
 
 enum AppLinks {
-    static let privacy = URL(string: "https://m1zz.github.io/standup30-site/privacy.html")!
-    static let support = URL(string: "https://m1zz.github.io/standup30-site/support.html")!
+    static let privacy = URL(string: "https://m1zz.github.io/StandUp30/privacy.html")!
+    static let support = URL(string: "https://m1zz.github.io/StandUp30/support.html")!
 }
 
 #Preview {

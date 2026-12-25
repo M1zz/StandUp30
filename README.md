@@ -100,4 +100,4 @@ Phase 0 통과 조건 중 남은 것: 3명 이상에게서 트레이스 10개 �
 2. `python3 scripts/make_marketing_screenshots.py` → `docs/screenshots/marketing/ko/`
 3. `python3 scripts/make_creative_assets.py` → `docs/screenshots/creative/ko/`
 
-개인정보 처리방침과 도움말은 공개 레포 `M1zz/standup30-site` 에 있다.
+소개 · 도움말 · 개인정보 처리방침은 `docs/*.html` 이고 GitHub Pages(main 의 `docs/`)가 https://m1zz.github.io/StandUp30/ 로 보여 준다.
