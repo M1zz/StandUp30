@@ -46,6 +46,16 @@ struct GuideView: View {
                     .padding()
                     .background(.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
                     .accessibilityElement(children: .combine)
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("카메라로 센 횟수는 휴대폰 위치와 밝기에 따라 실제와 다를 수 있어요. 영상은 저장하거나 보내지 않아요.")
+                            .foregroundStyle(.secondary)
+                        Link("개인정보 처리방침", destination: AppLinks.privacy)
+                            .frame(minHeight: 44)
+                        Link("도움말과 문의", destination: AppLinks.support)
+                            .frame(minHeight: 44)
+                    }
+                    .font(.title3)
                 }
                 .padding(20)
             }
@@ -58,6 +68,11 @@ struct GuideView: View {
             }
         }
     }
+}
+
+enum AppLinks {
+    static let privacy = URL(string: "https://m1zz.github.io/standup30-site/privacy.html")!
+    static let support = URL(string: "https://m1zz.github.io/standup30-site/support.html")!
 }
 
 #Preview {

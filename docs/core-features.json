@@ -1,0 +1,49 @@
+{
+  "features": [
+    {
+      "id": "count-stands",
+      "title": "일어선 횟수 세기",
+      "test": "StandUp30Tests/ChairStandCounterTests",
+      "steps": [
+        "앉았다가 끝까지 일어서기를 반복한다"
+      ],
+      "expect": "완전히 일어설 때마다 한 번씩만 늘고, 30초가 끝날 때 절반 넘게 일어나 있으면 그 한 번도 센다"
+    },
+    {
+      "id": "leg-angle",
+      "title": "자세에서 다리 각도 재기",
+      "test": "StandUp30Tests/LegAngleEstimatorTests",
+      "steps": [
+        "옆모습이 보이게 앉았다가 일어선다"
+      ],
+      "expect": "앉으면 굽은 각도, 서면 펴진 각도가 나오고 발목이 가려지면 엉덩이 각도로 잰다"
+    },
+    {
+      "id": "session-replay",
+      "title": "측정 한 번을 처음부터 끝까지 세기",
+      "test": "StandUp30Tests/TraceReplayTests",
+      "steps": [
+        "30초 측정을 한 번 한다"
+      ],
+      "expect": "시작 전과 끝난 뒤의 움직임은 세지 않고 측정한 30초만 센다"
+    },
+    {
+      "id": "voice-count",
+      "title": "우리말로 횟수 말하기",
+      "test": "StandUp30Tests/KoreanNumberTests",
+      "steps": [
+        "측정 중 한 번 일어선다"
+      ],
+      "expect": "하나, 둘, 셋처럼 우리말로 읽는다"
+    },
+    {
+      "id": "family-report",
+      "title": "가족에게 보낼 글",
+      "test": "StandUp30Tests/FamilyReportTests",
+      "steps": [
+        "기록 화면에서 가족에게 공유를 누른다"
+      ],
+      "expect": "최근 기록과 지난번과의 차이가 맞고 의료적 판단을 하지 않는다"
+    }
+  ]
+}

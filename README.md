@@ -79,7 +79,7 @@ xcodebuild -project StandUp30.xcodeproj -scheme StandUp30 \
 
 ## 아직 확인 안 된 것
 
-- **실기기에서 한 번도 돌려 보지 않았다.** 빌드와 테스트는 시뮬레이터로만 확인했다. 카메라 · 음성 · 측정 값 표시 · 트레이스 저장은 실기기 확인이 필요하다.
+- **실기기에서는 설치와 실행만 확인했다** (iPhone 16). 카메라 · 음성 · 측정 값 표시 · 트레이스 저장은 아직 확인하지 않았다.
 - **임계값(155° / 115° / 0.5)은 실제 사람으로 검증된 적이 없다.** 테스트 묶음에 든 트레이스는 `synthetic-13reps.json` 하나이고, 이름대로 만들어 낸 신호다.
 - iPhone 12 급 기기에서 20 FPS 가 나오는지 재지 않았다.
 - 종료 규칙의 "절반" 기준(135°)은 임계값에서 계산한 값이다. 사람이 판정한 것과 맞는지 트레이스로 봐야 한다.
@@ -92,3 +92,12 @@ Phase 0 통과 조건 중 남은 것: 3명 이상에게서 트레이스 10개 �
 - 접근성 점검 (Phase 2)
 - CloudKit 가족 공유, 측정 알림 (Phase 3). 지금은 텍스트 공유만
 - 워치 앱 (Phase 5)
+
+## 스토어 그림 다시 만들기
+
+1. 디버그 빌드 뒤 `scripts/take_screenshots.sh <시뮬레이터 UDID> <StandUp30.app 경로>` → `docs/screenshots/raw/`
+   (`-ScreenshotScene home|measure|result|history|guide` 로 꾸민 화면을 띄운다. 디버그 빌드에만 있다)
+2. `python3 scripts/make_marketing_screenshots.py` → `docs/screenshots/marketing/ko/`
+3. `python3 scripts/make_creative_assets.py` → `docs/screenshots/creative/ko/`
+
+개인정보 처리방침과 도움말은 공개 레포 `M1zz/standup30-site` 에 있다.

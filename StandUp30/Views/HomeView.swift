@@ -44,7 +44,7 @@ struct HomeView: View {
                         .buttonStyle(.bordered)
                     }
 
-                    Text("한 달에 한 번, 같은 의자로 측정하면 변화를 정확히 볼 수 있어요.")
+                    Text("한 달에 한 번, 같은 의자로 측정하면 변화를 알아보기 쉬워요.")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

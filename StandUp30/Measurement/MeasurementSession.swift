@@ -35,6 +35,7 @@ final class MeasurementSession {
     @ObservationIgnored private var poseTask: Task<Void, Never>?
     #if DEBUG
     @ObservationIgnored let recorder = TraceRecorder()
+    @ObservationIgnored private(set) var isStaged = false
     #endif
     @ObservationIgnored private var seatedSince: Date?
     @ObservationIgnored private var legsLostSince: Date?
@@ -218,3 +219,20 @@ final class MeasurementSession {
         speech.say(message)
     }
 }
+
+#if DEBUG
+extension MeasurementSession {
+    /// A frozen session for App Store screenshots. The simulator has no camera.
+    static func staged(phase: Phase, count: Int, remaining: TimeInterval = 0, pose: PoseFrame? = nil) -> MeasurementSession {
+        let session = MeasurementSession()
+        session.isStaged = true
+        session.phase = phase
+        session.count = count
+        session.remaining = remaining
+        session.statusText = phase == .measuring ? "일어섰다 앉기를 반복하세요" : ""
+        session.latestPose = pose
+        session.legsVisible = pose?.legAngle != nil
+        return session
+    }
+}
+#endif

@@ -5,11 +5,15 @@ struct MeasureView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
-    @State private var session = MeasurementSession()
+    @State private var session: MeasurementSession
     @AppStorage("showSkeleton") private var showSkeleton = true
     #if DEBUG
     @AppStorage("showDebugHUD") private var showDebugHUD = true
     #endif
+
+    init(session: MeasurementSession? = nil) {
+        _session = State(initialValue: session ?? MeasurementSession())
+    }
 
     var body: some View {
         ZStack {
@@ -31,6 +35,9 @@ struct MeasureView: View {
             content
         }
         .task {
+            #if DEBUG
+            if session.isStaged { return }
+            #endif
             UIApplication.shared.isIdleTimerDisabled = true
             await session.start()
         }
@@ -59,7 +66,9 @@ struct MeasureView: View {
             VStack(spacing: 0) {
                 ResultView(count: session.count, retry: { session.restart() }, done: { dismiss() })
                 #if DEBUG
-                TraceReviewBar(recorder: session.recorder, appCount: session.count)
+                if !session.isStaged {
+                    TraceReviewBar(recorder: session.recorder, appCount: session.count)
+                }
                 #endif
             }
         default:
@@ -84,12 +93,14 @@ struct MeasureView: View {
                 Spacer()
 
                 #if DEBUG
-                Toggle(isOn: $showDebugHUD) {
-                    Image(systemName: "ladybug")
-                        .accessibilityLabel("측정 값 표시")
+                if !session.isStaged {
+                    Toggle(isOn: $showDebugHUD) {
+                        Image(systemName: "ladybug")
+                            .accessibilityLabel("측정 값 표시")
+                    }
+                    .toggleStyle(.button)
+                    .tint(.white.opacity(0.25))
                 }
-                .toggleStyle(.button)
-                .tint(.white.opacity(0.25))
                 #endif
 
                 Toggle(isOn: $showSkeleton) {
@@ -102,7 +113,7 @@ struct MeasureView: View {
             .padding(.horizontal)
 
             #if DEBUG
-            if showDebugHUD {
+            if showDebugHUD, !session.isStaged {
                 DebugHUD(pose: session.latestPose, counter: session.counter, fps: session.fps)
                     .padding(.horizontal)
             }
