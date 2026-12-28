@@ -1,0 +1,42 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Bundle display name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StandUp30"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다리힘"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "comment": "Privacy - Camera Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera is used to recognize, on your device, each time you stand up from the chair so the app can count. No video is saved or sent."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의자에서 일어서는 동작을 기기 안에서 인식해 횟수를 세기 위해 카메라를 사용합니다. 영상은 저장되거나 전송되지 않습니다."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

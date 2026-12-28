@@ -198,6 +198,8 @@ private struct ResultView: View {
                 .foregroundStyle(.white.opacity(0.85))
             Text("\(count)회")
                 .font(.system(size: 120, weight: .heavy, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .foregroundStyle(.white)
             Text("기록이 저장되었어요")
                 .font(.title2)

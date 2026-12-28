@@ -4,7 +4,7 @@ import AVFoundation
 @MainActor
 final class SpeechCoach {
     private let synthesizer = AVSpeechSynthesizer()
-    private let voice = AVSpeechSynthesisVoice(language: "ko-KR")
+    private let voice = AVSpeechSynthesisVoice(language: AppLanguage.voiceCode)
 
     init() {
         // .playback keeps speech audible even when the ring/silent switch is on silent,

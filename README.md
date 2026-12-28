@@ -28,7 +28,7 @@
 | `Measurement/SessionTrace.swift` | 한 번의 측정을 숫자로 남긴 기록과, 그것을 다시 세어 보는 `TraceReplay` |
 | `Measurement/CameraController.swift` | 전면 카메라 + `VNDetectHumanBodyPoseRequest` (기기 안에서 처리). Vision 을 아는 유일한 곳 |
 | `Measurement/MeasurementSession.swift` | 대기 → 카운트다운 → 측정 → 종료 흐름 |
-| `Measurement/SpeechCoach.swift` · `KoreanNumber.swift` | 한국어 음성 안내(무음 모드에서도 재생), 하나 · 둘 · 셋 |
+| `Measurement/SpeechCoach.swift` · `KoreanNumber.swift` | 음성 안내(무음 모드에서도 재생), 한국어는 하나 · 둘 · 셋 |
 | `Debug/` | 디버그 빌드에만 들어가는 측정 값 표시(HUD)와 트레이스 기록기 |
 | `Model/` | SwiftData 기록, 가족 공유 텍스트 |
 | `Views/` | 홈, 측정, 기록, 측정 방법 안내 |
@@ -95,9 +95,14 @@ Phase 0 통과 조건 중 남은 것: 3명 이상에게서 트레이스 10개 �
 
 ## 스토어 그림 다시 만들기
 
-1. 디버그 빌드 뒤 `scripts/take_screenshots.sh <시뮬레이터 UDID> <StandUp30.app 경로>` → `docs/screenshots/raw/`
+1. 디버그 빌드 뒤 `scripts/take_screenshots.sh <시뮬레이터 UDID> <StandUp30.app 경로> [언어]` → `docs/screenshots/raw/` (영어는 `raw/en/`)
    (`-ScreenshotScene home|measure|result|history|guide` 로 꾸민 화면을 띄운다. 디버그 빌드에만 있다)
-2. `python3 scripts/make_marketing_screenshots.py` → `docs/screenshots/marketing/ko/`
-3. `python3 scripts/make_creative_assets.py` → `docs/screenshots/creative/ko/`
+2. `python3 scripts/make_marketing_screenshots.py [언어]` → `docs/screenshots/marketing/<언어>/`
+3. `python3 scripts/make_creative_assets.py [언어 ...]` → `docs/screenshots/creative/<언어>/`
 
-소개 · 도움말 · 개인정보 처리방침은 `docs/*.html` 이고 GitHub Pages(main 의 `docs/`)가 https://m1zz.github.io/StandUp30/ 로 보여 준다.
+## 언어
+
+한국어(원본) · 영어. 영어 앱 이름은 StandUp30 이다. 화면 글은 `StandUp30/Localizable.xcstrings`, 앱 이름과 카메라 권한 문구는 `InfoPlist.xcstrings`.
+말로 세는 소리와 음성 안내도 앱 언어를 따른다(`App/AppLanguage.swift`). 단위 시험은 한국어 문구를 보므로 스킴의 시험 언어가 한국어로 고정돼 있다.
+
+소개 · 도움말 · 개인정보 처리방침은 `docs/*.html`(영어는 `docs/en/`)이고 GitHub Pages(main 의 `docs/`)가 https://m1zz.github.io/StandUp30/ 로 보여 준다.

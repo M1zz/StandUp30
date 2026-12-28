@@ -69,18 +69,79 @@ https://m1zz.github.io/StandUp30/
 https://m1zz.github.io/StandUp30/privacy.html
 
 
+## English (en)
+
+### 이름
+
+StandUp30: Chair Stand Test
+
+### 부제
+
+Leg strength check for seniors
+
+### 설명
+
+Track your parents' leg strength with one 30-second test a month.
+Prop the phone up to the side, stand up from a chair and sit back down, and the camera counts each stand out loud.
+
+No need to watch the screen
+Sit down, and the test starts by itself after a spoken three, two, one.
+Every stand is counted out loud as you go.
+Sound plays even in Silent Mode, and the total is read out at the end.
+
+Big text, big buttons
+Buttons are large, and each screen asks for just one thing.
+A step-by-step guide covers everything from placing the chair onward.
+
+See the change month by month
+Each date and count is added to a chart.
+You can tell at a glance whether the number went up or down since last time.
+
+Share with family
+Send your recent results as plain text through Messages or any messaging app.
+
+No video is kept
+Movement is recognized on the iPhone only. Video is never saved or sent.
+No account. No ads.
+
+Good to know
+StandUp30 is a personal record of everyday change, not a medical device. It does not diagnose or treat any condition.
+The camera count can differ from the real count depending on where the phone sits and how bright the room is.
+Use a chair that won't slide, pushed against a wall, and stop right away if you feel dizzy or anything hurts. Have someone with you the first time.
+
+### 프로모션 텍스트
+
+Prop the phone up beside a chair, then stand and sit for 30 seconds. Every stand is counted out loud, and a chart shows how the number changes month to month.
+
+### 키워드
+
+elderly,older,adults,parents,sit,mobility,fitness,counter,reps,squat,knee,aging,exercise,tracker,log
+
+### 지원 URL
+
+https://m1zz.github.io/StandUp30/en/support.html
+
+### 마케팅 URL
+
+https://m1zz.github.io/StandUp30/en/
+
+### 개인정보처리방침 URL
+
+https://m1zz.github.io/StandUp30/en/privacy.html
+
+
 ## 심사 메모
 
-This app is in Korean only. There is no account, no purchase and no network service.
+This app is in Korean and English. There is no account, no purchase and no network service.
 
 What it does: it counts how many times a person stands up from a chair in 30 seconds, using the front camera, and keeps a local history of dates and counts.
 
 How to test:
-1. On first launch a guide sheet appears. Tap "확인" (OK) to close it.
-2. Tap "측정 시작" (Start) and allow camera access.
+1. On first launch a guide sheet appears. Tap "Done" ("확인" in Korean) to close it.
+2. Tap "Start Test" ("측정 시작") and allow camera access.
 3. Prop the iPhone up 2 to 3 steps to the side of a chair so the whole body is visible from the side.
-4. Sit down. The test starts by itself after a spoken countdown. If it does not, tap "바로 시작" (Start now).
-5. Stand up and sit down for 30 seconds. Each stand is counted out loud. The result is saved and shown under "기록 보기" (History).
+4. Sit down. The test starts by itself after a spoken countdown. If it does not, tap "Start Now" ("바로 시작").
+5. Stand up and sit down for 30 seconds. Each stand is counted out loud. The result is saved and shown under "History" ("기록 보기").
 
 Pose detection runs on the device with the Vision framework. No video or pose data is stored or transmitted.
 The app is a personal record. It is not a medical device and gives no diagnosis or medical advice. The in-app guide tells people to stop if they feel dizzy or unwell.

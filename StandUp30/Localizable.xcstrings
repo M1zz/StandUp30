@@ -1,0 +1,805 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "%@ 왼 %@  오 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ L %2$@  R %3$@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld. %2$@"
+          }
+        }
+      }
+    },
+    "%lld초": {
+      "comment": "Seconds remaining, shown large",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sec"
+          }
+        }
+      }
+    },
+    "%lld초 뒤 시작": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Starting in %lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Starting in %lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld회": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rep"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld reps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "10초 남았어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 seconds left"
+          }
+        }
+      }
+    },
+    "30초 동안": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 30 seconds"
+          }
+        }
+      }
+    },
+    "30초 동안 의자에서 몇 번 일어설 수 있는지 재요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how many times you can stand up from a chair in 30 seconds."
+          }
+        }
+      }
+    },
+    "30초 동안 일어섰다 앉기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand up and sit down for 30 seconds"
+          }
+        }
+      }
+    },
+    "[다리힘] 30초 의자 일어서기 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[StandUp30] 30-second chair stand results"
+          }
+        }
+      }
+    },
+    "[다리힘] 아직 측정 기록이 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[StandUp30] No results yet."
+          }
+        }
+      }
+    },
+    "· %@ %lld회": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "· %1$@: %2$lld rep"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "· %1$@: %2$lld reps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "※ 의료적 진단이 아닌 생활 기록입니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note: this is a personal record, not a medical diagnosis."
+          }
+        }
+      }
+    },
+    "가족에게 공유": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share with Family"
+          }
+        }
+      }
+    },
+    "각도 %@ (%@)  보정 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angle %1$@ (%2$@)  smoothed %3$@"
+          }
+        }
+      }
+    },
+    "개인정보 처리방침": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
+          }
+        }
+      }
+    },
+    "기록": {
+      "comment": "Title of the history screen and list",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "기록 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "기록 파일 보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send trace file"
+          }
+        }
+      }
+    },
+    "기록이 저장되었어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to your history"
+          }
+        }
+      }
+    },
+    "끝났습니다. 모두 %lld번 일어나셨어요.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "All done. You stood up %lld time."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "All done. You stood up %lld times."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "날짜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "남은 시간 %lld초": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld second left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld seconds left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "다리까지 보이도록 휴대폰을 조금 더 멀리 두세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the phone back a little so your legs are in view"
+          }
+        }
+      }
+    },
+    "다리힘": {
+      "comment": "App name, shown as the home screen title",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StandUp30"
+          }
+        }
+      }
+    },
+    "다시 측정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Again"
+          }
+        }
+      }
+    },
+    "닫기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "도움말과 문의": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help & Contact"
+          }
+        }
+      }
+    },
+    "등받이가 있고 팔걸이가 없는 의자가 좋아요. 미끄러지지 않게 벽에 붙여 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A chair with a back and no armrests works best. Push it against the wall so it can't slide."
+          }
+        }
+      }
+    },
+    "무릎을 끝까지 펴고 완전히 일어섰다가, 엉덩이가 의자에 닿게 앉아요. 횟수는 소리로 알려드려요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand all the way up with your knees straight, then sit back until you touch the seat. Each stand is counted out loud."
+          }
+        }
+      }
+    },
+    "바로 시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Now"
+          }
+        }
+      }
+    },
+    "변화": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trend"
+          }
+        }
+      }
+    },
+    "설정 열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "시작": {
+      "comment": "Spoken when the 30 seconds begin",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
+          }
+        }
+      }
+    },
+    "아직 기록이 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Results Yet"
+          }
+        }
+      }
+    },
+    "안전하게 해 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay safe"
+          }
+        }
+      }
+    },
+    "앉아서 팔짱을 껴 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sit down and cross your arms"
+          }
+        }
+      }
+    },
+    "앉은 자세가 확인되면 \"셋, 둘, 하나\" 소리와 함께 자동으로 시작해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once the app sees you seated, it counts \"3, 2, 1\" out loud and starts by itself."
+          }
+        }
+      }
+    },
+    "앉은 자세를 확인하고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking that you are seated"
+          }
+        }
+      }
+    },
+    "앱과 같아요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as the app"
+          }
+        }
+      }
+    },
+    "어지럽거나 무릎·허리가 아프면 바로 멈추세요. 처음에는 가족이 곁에 있어 주세요. 이 앱은 의료 진단 도구가 아니며, 생활 속 변화를 기록하는 용도예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop right away if you feel dizzy or your knees or back hurt. Have someone with you the first time. This app is not a medical or diagnostic tool. It is a personal record of everyday change."
+          }
+        }
+      }
+    },
+    "옆모습이 화면에 보이도록 앉아 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sit so the camera sees you from the side"
+          }
+        }
+      }
+    },
+    "의자 옆 2~3걸음 떨어진 곳에, 앉은 모습이 옆에서 보이게 세워 주세요. 머리부터 발까지 화면에 들어와야 해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand it two or three steps to the side of the chair so it sees you from the side. Your whole body, head to feet, should be in view."
+          }
+        }
+      }
+    },
+    "의자를 벽에 붙여 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put a chair against the wall"
+          }
+        }
+      }
+    },
+    "의자에 앉아 팔짱을 껴 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sit on the chair and cross your arms"
+          }
+        }
+      }
+    },
+    "의자에 앉아 팔짱을 껴 주세요. 앉으시면 자동으로 시작합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sit on the chair and cross your arms. The test starts by itself once you are seated."
+          }
+        }
+      }
+    },
+    "인식된 자세 표시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show detected pose"
+          }
+        }
+      }
+    },
+    "일어서는 동작을 세기 위해 카메라를 사용합니다. 영상은 저장되거나 전송되지 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera is used to count each time you stand up. No video is saved or sent."
+          }
+        }
+      }
+    },
+    "일어섰다 앉기를 반복하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep standing up and sitting down"
+          }
+        }
+      }
+    },
+    "자동 시작이 되지 않을 때 누르세요. 3초 뒤 측정이 시작됩니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap if the test doesn't start by itself. It begins after 3 seconds."
+          }
+        }
+      }
+    },
+    "자세 %@  %lld회  %@ FPS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posture %1$@  %2$lld reps  %3$@ FPS"
+          }
+        }
+      }
+    },
+    "준비하세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready"
+          }
+        }
+      }
+    },
+    "지난 측정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Test"
+          }
+        }
+      }
+    },
+    "지난번과 같아요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as last time"
+          }
+        }
+      }
+    },
+    "지난번보다 %lld회 늘었어요 👍": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld more than last time 👍"
+          }
+        }
+      }
+    },
+    "지난번보다 %lld회 줄었어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fewer than last time"
+          }
+        }
+      }
+    },
+    "첫 측정을 하면 여기에 변화가 보여요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take your first test and your progress will show up here."
+          }
+        }
+      }
+    },
+    "첫 측정을 해 보세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take Your First Test"
+          }
+        }
+      }
+    },
+    "최근 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent results"
+          }
+        }
+      }
+    },
+    "최근 측정: %@ · %lld회": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Latest: %1$@ · %2$lld rep"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Latest: %1$@ · %2$lld reps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "측정 값 표시": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show debug values"
+          }
+        }
+      }
+    },
+    "측정 방법": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How It Works"
+          }
+        }
+      }
+    },
+    "측정 시작": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Test"
+          }
+        }
+      }
+    },
+    "카메라 권한이 필요해요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera Access Needed"
+          }
+        }
+      }
+    },
+    "카메라가 켜지고, 의자에 앉으면 30초 측정이 자동으로 시작됩니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turns on the camera. The 30-second test starts by itself once you sit down."
+          }
+        }
+      }
+    },
+    "카메라로 센 횟수는 휴대폰 위치와 밝기에 따라 실제와 다를 수 있어요. 영상은 저장하거나 보내지 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera count can differ from the real count depending on where the phone sits and how bright the room is. No video is saved or sent."
+          }
+        }
+      }
+    },
+    "한 달에 한 번, 같은 의자로 측정하면 변화를 알아보기 쉬워요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test once a month with the same chair, and changes are easy to spot."
+          }
+        }
+      }
+    },
+    "확인": {
+      "comment": "Closes the guide or the result screen",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "회": {
+      "comment": "Unit under the big live count",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reps"
+          }
+        }
+      }
+    },
+    "횟수": {
+      "comment": "Chart axis: number of stands",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reps"
+          }
+        }
+      }
+    },
+    "휴대폰을 옆에 세워 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prop the phone up to the side"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

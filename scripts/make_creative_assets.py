@@ -35,6 +35,7 @@ SPEC = {
 # 눈썹글은 그 나라 검색어다.
 SEARCH = {
     "ko": ("30초 의자 일어서기", "부모님 다리 힘,<br>한 달에 한 번", "카메라가 세고 소리로 알려 드려요"),
+    "en": ("Chair Stand Test", "Your parents'<br>leg strength", "One 30-second test a month, counted out loud"),
 }
 
 # 헤더는 처음 온 사람에게 **한 가지 약속**만 한다(Apple: 단일한 생각, 빽빽하지 않게).
@@ -42,6 +43,7 @@ SEARCH = {
 # ⚠️ 기계번역하지 않는다. 각 언어에서 짧게 읽히는 말로 따로 쓴다. 높임은 그 언어 스크린샷과 맞춘다.
 HEADER = {
     "ko": ("30초 의자 일어서기", "부모님 다리 힘,<br>한 달에 한 번 기록"),
+    "en": ("30-Second Chair Stand Test", "Track your parents'<br>leg strength"),
 }
 
 # ⚠️ 바탕 · 글자색은 기존 스크린샷(make_marketing_screenshots.py)과 같다. 다르면 페이지에서
@@ -96,6 +98,11 @@ document.fonts.ready.then(() => {
 """
 
 
+def raw(lang, name):
+    """원본 캡처. 한국어는 raw/, 다른 언어는 raw/<언어>/ (take_screenshots.sh 와 같다)."""
+    return ((RAW if lang == "ko" else RAW / lang) / name).as_uri()
+
+
 def phone(img, left, top, width, rotate=0):
     return (f'<div class="phone" style="left:{left}px;top:{top}px;width:{width}px;'
             f'transform:rotate({rotate}deg)"><img src="{img}"></div>')
@@ -109,7 +116,7 @@ def search_html(lang):
     # 기기는 안전 영역 오른쪽 몫에 서서, 위아래로 넘쳐 화면 밖까지 이어진다(기기 그림은 잘려도 된다).
     ph_w = 1040
     ph_left = l + col + int(sw * 0.04)
-    img = (RAW / "01-home.png").as_uri()
+    img = raw(lang, "01-home.png")
     return f"""
 <div class="glow" style="left:{ph_left - 300}px;top:500px;width:1700px;height:1700px;background:rgba(230,100,70,.20)"></div>
 <div class="glow" style="left:{l - 700}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(230,100,70,.07)"></div>
@@ -126,8 +133,8 @@ def header_html(lang):
     eyebrow, headline = HEADER[lang]
     sw, sh = r - l, b - t
     key = ICON.as_uri()
-    left_img = (RAW / "02-measure.png").as_uri()
-    right_img = (RAW / "01-home.png").as_uri()
+    left_img = raw(lang, "02-measure.png")
+    right_img = raw(lang, "01-home.png")
     # 손그림 키캡(앱 아이콘)을 안전 영역 바깥에 흩는다. 아이폰에서는 잘려도 되는 장식이다.
     keys = [(-40, 80, 300, -14), (330, 1130, 240, 12), (3330, 120, 260, 16), (3620, 1040, 300, -10),
             (2930, 1260, 200, -6), (650, 40, 190, 8)]

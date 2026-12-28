@@ -93,9 +93,9 @@ final class MeasurementSession {
         seatedSince = nil
         legsLostSince = nil
         phase = .waitingForSeated
-        statusText = "의자에 앉아 팔짱을 껴 주세요"
+        statusText = String(localized: "의자에 앉아 팔짱을 껴 주세요")
         if announce {
-            speech.say("의자에 앉아 팔짱을 껴 주세요. 앉으시면 자동으로 시작합니다.")
+            speech.say(String(localized: "의자에 앉아 팔짱을 껴 주세요. 앉으시면 자동으로 시작합니다."))
             lastGuidanceAt = Date()
         }
     }
@@ -106,8 +106,8 @@ final class MeasurementSession {
             guard let self else { return }
             for n in [3, 2, 1] {
                 self.phase = .countdown(n)
-                self.statusText = "준비하세요"
-                self.speech.say(KoreanNumber.native(n), interrupt: true)
+                self.statusText = String(localized: "준비하세요")
+                self.speech.say(AppLanguage.spokenNumber(n), interrupt: true)
                 try? await Task.sleep(for: .seconds(1))
                 if Task.isCancelled { return }
             }
@@ -122,8 +122,8 @@ final class MeasurementSession {
         #endif
         count = 0
         phase = .measuring
-        statusText = "일어섰다 앉기를 반복하세요"
-        speech.say("시작", interrupt: true)
+        statusText = String(localized: "일어섰다 앉기를 반복하세요")
+        speech.say(String(localized: "시작"), interrupt: true)
 
         let clock = ContinuousClock()
         let end = clock.now.advanced(by: .seconds(Self.testDuration))
@@ -135,7 +135,7 @@ final class MeasurementSession {
             remaining = max(0, Double(left.components.seconds) + Double(left.components.attoseconds) / 1e18)
             if !announcedTen && remaining <= 10 {
                 announcedTen = true
-                speech.say("10초 남았어요")
+                speech.say(String(localized: "10초 남았어요"))
             }
             try? await Task.sleep(for: .milliseconds(100))
         }
@@ -153,7 +153,7 @@ final class MeasurementSession {
         phase = .finished
         statusText = ""
         camera.stop()
-        speech.say("끝났습니다. 모두 \(count)번 일어나셨어요.", interrupt: true)
+        speech.say(String(localized: "끝났습니다. 모두 \(count)번 일어나셨어요."), interrupt: true)
     }
 
     // MARK: - Pose handling
@@ -173,8 +173,8 @@ final class MeasurementSession {
             if phase == .waitingForSeated, let since = legsLostSince, now.timeIntervalSince(since) > 2 {
                 seatedSince = nil
                 let message = !frame.hasPerson
-                    ? "옆모습이 화면에 보이도록 앉아 주세요"
-                    : "다리까지 보이도록 휴대폰을 조금 더 멀리 두세요"
+                    ? String(localized: "옆모습이 화면에 보이도록 앉아 주세요")
+                    : String(localized: "다리까지 보이도록 휴대폰을 조금 더 멀리 두세요")
                 statusText = message
                 speakGuidance(message, now: now)
             }
@@ -188,7 +188,7 @@ final class MeasurementSession {
         case .waitingForSeated:
             counter.ingest(angle: angle)
             if counter.posture == .seated {
-                statusText = "앉은 자세를 확인하고 있어요"
+                statusText = String(localized: "앉은 자세를 확인하고 있어요")
                 if let since = seatedSince {
                     if now.timeIntervalSince(since) >= Self.seatedHoldDuration {
                         beginCountdown()
@@ -198,7 +198,7 @@ final class MeasurementSession {
                 }
             } else {
                 seatedSince = nil
-                statusText = "의자에 앉아 팔짱을 껴 주세요"
+                statusText = String(localized: "의자에 앉아 팔짱을 껴 주세요")
             }
         case .countdown:
             // Keep tracking posture so the first rep is judged from the real starting position.
@@ -206,7 +206,7 @@ final class MeasurementSession {
         case .measuring:
             if counter.ingest(angle: angle) {
                 count = counter.count
-                speech.say(KoreanNumber.native(count), interrupt: true)
+                speech.say(AppLanguage.spokenNumber(count), interrupt: true)
             }
         default:
             break
@@ -229,7 +229,7 @@ extension MeasurementSession {
         session.phase = phase
         session.count = count
         session.remaining = remaining
-        session.statusText = phase == .measuring ? "일어섰다 앉기를 반복하세요" : ""
+        session.statusText = phase == .measuring ? String(localized: "일어섰다 앉기를 반복하세요") : ""
         session.latestPose = pose
         session.legsVisible = pose?.legAngle != nil
         return session

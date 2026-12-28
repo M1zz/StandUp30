@@ -4,14 +4,14 @@ struct GuideView: View {
     @Environment(\.dismiss) private var dismiss
 
     private let steps: [(icon: String, title: String, detail: String)] = [
-        ("chair", "의자를 벽에 붙여 주세요",
-         "등받이가 있고 팔걸이가 없는 의자가 좋아요. 미끄러지지 않게 벽에 붙여 주세요."),
-        ("iphone", "휴대폰을 옆에 세워 주세요",
-         "의자 옆 2~3걸음 떨어진 곳에, 앉은 모습이 옆에서 보이게 세워 주세요. 머리부터 발까지 화면에 들어와야 해요."),
-        ("figure.seated.side", "앉아서 팔짱을 껴 주세요",
-         "앉은 자세가 확인되면 \"셋, 둘, 하나\" 소리와 함께 자동으로 시작해요."),
-        ("figure.stand", "30초 동안 일어섰다 앉기",
-         "무릎을 끝까지 펴고 완전히 일어섰다가, 엉덩이가 의자에 닿게 앉아요. 횟수는 소리로 알려드려요."),
+        ("chair", String(localized: "의자를 벽에 붙여 주세요"),
+         String(localized: "등받이가 있고 팔걸이가 없는 의자가 좋아요. 미끄러지지 않게 벽에 붙여 주세요.")),
+        ("iphone", String(localized: "휴대폰을 옆에 세워 주세요"),
+         String(localized: "의자 옆 2~3걸음 떨어진 곳에, 앉은 모습이 옆에서 보이게 세워 주세요. 머리부터 발까지 화면에 들어와야 해요.")),
+        ("figure.seated.side", String(localized: "앉아서 팔짱을 껴 주세요"),
+         String(localized: "앉은 자세가 확인되면 \"셋, 둘, 하나\" 소리와 함께 자동으로 시작해요.")),
+        ("figure.stand", String(localized: "30초 동안 일어섰다 앉기"),
+         String(localized: "무릎을 끝까지 펴고 완전히 일어섰다가, 엉덩이가 의자에 닿게 앉아요. 횟수는 소리로 알려드려요.")),
     ]
 
     var body: some View {
@@ -71,8 +71,8 @@ struct GuideView: View {
 }
 
 enum AppLinks {
-    static let privacy = URL(string: "https://m1zz.github.io/StandUp30/privacy.html")!
-    static let support = URL(string: "https://m1zz.github.io/StandUp30/support.html")!
+    static var privacy: URL { AppLanguage.page("privacy.html") }
+    static var support: URL { AppLanguage.page("support.html") }
 }
 
 #Preview {
