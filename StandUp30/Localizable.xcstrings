@@ -835,6 +835,125 @@
           }
         }
       }
+    },
+    "의견과 지원": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback & Support"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의견과 지원"
+          }
+        }
+      }
+    },
+    "지난 측정 결과": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Result"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 측정 결과"
+          }
+        }
+      }
+    },
+    "가장 최근 측정에서 몇 번 일어섰는지 알려 줍니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells how many times you stood up in your latest test."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 최근 측정에서 몇 번 일어섰는지 알려 줍니다."
+          }
+        }
+      }
+    },
+    "아직 측정 기록이 없어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results yet."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 측정 기록이 없어요."
+          }
+        }
+      }
+    },
+    "%@에 %lld회 일어섰어요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On %1$@, your result was %2$lld reps."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@에 %2$lld회 일어섰어요."
+          }
+        }
+      }
+    },
+    "목소리로 시작하고 멈추기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start and stop by voice"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목소리로 시작하고 멈추기"
+          }
+        }
+      }
+    },
+    "휴대폰을 만지지 않고 말로 시작하고, 다시 하고, 멈춥니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start, retry and stop a test by speaking, without touching the phone."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대폰을 만지지 않고 말로 시작하고, 다시 하고, 멈춥니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

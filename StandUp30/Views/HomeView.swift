@@ -6,6 +6,7 @@ struct HomeView: View {
     @AppStorage("hasSeenGuide") private var hasSeenGuide = false
     @State private var showingMeasure = false
     @State private var showingGuide = false
+    @State private var showingSupport = false
 
     var body: some View {
         NavigationStack {
@@ -52,6 +53,12 @@ struct HomeView: View {
                 .padding(20)
             }
             .navigationTitle("다리힘")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("의견과 지원", systemImage: "envelope") { showingSupport = true }
+                }
+            }
+            .sheet(isPresented: $showingSupport) { SupportView() }
             .fullScreenCover(isPresented: $showingMeasure) {
                 MeasureView()
             }

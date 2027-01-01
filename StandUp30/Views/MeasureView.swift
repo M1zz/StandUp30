@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftData
 import SwiftUI
 
@@ -48,6 +49,8 @@ struct MeasureView: View {
         .onChange(of: session.phase) { _, newPhase in
             if newPhase == .finished {
                 modelContext.insert(StandTestRecord(count: session.count))
+                LeeoAnalyticsCenter.track(.coreAction("test"))
+                LeeoEngagement.shared.registerSignificantEvent()
             }
         }
     }

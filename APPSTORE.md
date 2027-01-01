@@ -132,7 +132,7 @@ https://m1zz.github.io/StandUp30/en/privacy.html
 
 ## 심사 메모
 
-This app is in Korean and English. There is no account, no purchase and no network service.
+This app is in Korean and English. There is no account and no purchase. Anonymous usage counts, diagnostics and any feedback the user writes are sent to the developer through CloudKit. Test results stay on the device.
 
 What it does: it counts how many times a person stands up from a chair in 30 seconds, using the front camera, and keeps a local history of dates and counts.
 
