@@ -52,7 +52,7 @@ struct HomeView: View {
                 }
                 .padding(20)
             }
-            .navigationTitle("다리힘")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("의견과 지원", systemImage: "envelope") { showingSupport = true }
