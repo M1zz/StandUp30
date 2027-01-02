@@ -31,6 +31,10 @@ enum StandSpec: LeeoAppSpec {
 
     /// 앞으로 만들 기능. id 는 바꾸지 않는다.
     static var roadmap: [LeeoRoadmapItem] {[
+        .init(id: "history.best", status: .building,
+              title: String(localized: "가장 많이 일어선 날 보기"),
+              detail: String(localized: "기록 화면 맨 위에 가장 많이 일어선 날과 횟수를 보여 줍니다."),
+              preview: true),
         .init(id: "voice.commands", status: .planned,
               title: String(localized: "목소리로 시작하고 멈추기"),
               detail: String(localized: "휴대폰을 만지지 않고 말로 시작하고, 다시 하고, 멈춥니다.")),

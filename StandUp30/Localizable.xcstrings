@@ -954,6 +954,57 @@
           }
         }
       }
+    },
+    "가장 많이 일어선 날": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your best day"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 많이 일어선 날"
+          }
+        }
+      }
+    },
+    "가장 많이 일어선 날 보기": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See your best day"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 많이 일어선 날 보기"
+          }
+        }
+      }
+    },
+    "기록 화면 맨 위에 가장 많이 일어선 날과 횟수를 보여 줍니다.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows your best day and count at the top of History."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록 화면 맨 위에 가장 많이 일어선 날과 횟수를 보여 줍니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

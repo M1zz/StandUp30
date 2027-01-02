@@ -31,6 +31,17 @@ struct FamilyReportTests {
         #expect(list == ["· 3월 1일 14회", "· 2월 1일 12회", "· 1월 1일 10회"])
     }
 
+    @Test func bestDayPrefersTheLatestWhenTied() {
+        let best = FamilyReport.best(of: [
+            .init(date: day(1, 1), count: 14),
+            .init(date: day(3, 1), count: 14),
+            .init(date: day(2, 1), count: 12),
+        ])
+        #expect(best?.date == day(3, 1))
+        #expect(best?.count == 14)
+        #expect(FamilyReport.best(of: [.init(date: day(1, 1), count: 14)]) == nil)
+    }
+
     @Test func listsAtMostSixRecentRecords() {
         let entries = (1...9).map { FamilyReport.Entry(date: day($0, 1), count: 10 + $0) }
         let list = FamilyReport.text(for: entries).components(separatedBy: "\n").filter { $0.hasPrefix("· ") }

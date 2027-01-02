@@ -38,6 +38,12 @@ enum FamilyReport {
         return lines.joined(separator: "\n")
     }
 
+    /// 가장 많이 일어선 측정. 횟수가 같으면 최근 것. 견줄 기록이 없으면(한 번뿐이면) 없다.
+    static func best(of entries: [Entry]) -> Entry? {
+        guard entries.count > 1 else { return nil }
+        return entries.max { ($0.count, $0.date) < ($1.count, $1.date) }
+    }
+
     static func changeDescription(from previous: Int, to current: Int) -> String {
         let diff = current - previous
         if diff > 0 { return String(localized: "지난번보다 \(diff)회 늘었어요 👍") }
