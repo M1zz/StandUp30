@@ -16,7 +16,7 @@ struct ScreenshotRoot: View {
     let scene: ScreenshotScene
     private let container: ModelContainer = {
         let container = try! ModelContainer(for: StandTestRecord.self,
-                                            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+                                            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
         for (month, count) in [(7, 10), (8, 11), (9, 11), (10, 12), (11, 13), (12, 14)] {
             let date = Calendar.current.date(from: DateComponents(year: 2026, month: month, day: 5, hour: 10))!
             container.mainContext.insert(StandTestRecord(date: date, count: count))
